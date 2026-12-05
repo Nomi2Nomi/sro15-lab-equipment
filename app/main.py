@@ -3,6 +3,7 @@
 
 Веб-слой только принимает запросы и отдаёт ответы. Все правила учёта живут в service.py.
 """
+import logging
 import os
 
 from fastapi import FastAPI, HTTPException
@@ -10,6 +11,11 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
 from . import db, service
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+)
 
 app = FastAPI(title="Учёт лабораторного оборудования", version="1.0")
 _conn = None
