@@ -33,11 +33,31 @@ case "${1:-ps}" in
   restart) docker compose restart; ждать && echo "Перезапущено" ;;
 
   test)
+    # Тесты работают с ОТДЕЛЬНОЙ базой ${DB_NAME}_test, а не с рабочей.
+    # Фикстура перед каждым тестом выполняет TRUNCATE: направленная на рабочую
+    # базу, она стёрла бы настоящие данные учёта. Проверено на практике.
     NET=$(docker network ls --format '{{.Name}}' | grep lab-net | head -1)
     source .env
+    TEST_DB="${DB_NAME}_test"
+    docker compose exec -T db psql -U "$DB_USER" -d "$DB_NAME" -tAc \
+      "SELECT 1 FROM pg_database WHERE datname='${TEST_DB}'" 2>/dev/null | grep -q 1 \
+      || docker compose exec -T db createdb -U "$DB_USER" "$TEST_DB"
+    echo "тесты выполняются в базе ${TEST_DB} (рабочая база не затрагивается)"
     docker run --rm --network "$NET" -v "$PWD:/code" -w /code \
-      -e DATABASE_URL="postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}" \
-      python:3.12-slim sh -c "pip install -q -r requirements-dev.txt && python -m pytest -q"
+      -e DATABASE_URL="postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${TEST_DB}" \
+      sro15-test python -m pytest -q
+    ;;
+
+  build-test-image)
+    # Образ с заранее установленными зависимостями: прогон тестов занимает
+    # секунды вместо нескольких минут на установку пакетов при каждом запуске.
+    docker build -t sro15-test -f- . <<'DOCKERFILE'
+FROM python:3.12-slim
+COPY requirements.txt requirements-dev.txt /tmp/
+RUN pip install --no-cache-dir -r /tmp/requirements-dev.txt
+WORKDIR /code
+DOCKERFILE
+    echo "образ sro15-test собран"
     ;;
 
   fail-demo)
@@ -54,5 +74,5 @@ case "${1:-ps}" in
     curl -s --max-time 10 "http://localhost:${APP_PORT}/api/db-health"; echo
     ;;
 
-  *) echo "использование: $0 {up|down|ps|logs|stats|restart|test|fail-demo}" ;;
+  *) echo "использование: $0 {up|down|ps|logs|stats|restart|test|build-test-image|fail-demo}" ;;
 esac
