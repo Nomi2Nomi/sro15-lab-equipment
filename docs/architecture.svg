@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780" font-family="Arial, Helvetica, sans-serif">
+<rect width="1080" height="780" fill="#ffffff"/>
+<defs>
+ <marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#1f3b57"/></marker>
+ <marker id="ao" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#b07d2a"/></marker>
+ <marker id="ag" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#2e7d32"/></marker>
+ <marker id="ap" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#6b3fa0"/></marker>
+ <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#9b2c22"/></marker>
+</defs>
+
+<text x="540" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f3b57">Архитектура информационной системы учёта лабораторного оборудования</text>
+<text x="540" y="56" text-anchor="middle" font-size="13" fill="#5a6673">СРО №15, вариант 23. Сплошные линии — обращения во время работы, пунктир — доставка и обслуживание</text>
+
+<rect x="40" y="95" width="180" height="70" rx="8" fill="#eef2f6" stroke="#1f3b57" stroke-width="1.5"/>
+<text x="130" y="124" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f3b57">Разработчик</text>
+<text x="130" y="145" text-anchor="middle" font-size="12" fill="#5a6673">git push</text>
+
+<rect x="300" y="85" width="340" height="150" rx="8" fill="#fdf6e8" stroke="#b07d2a" stroke-width="1.5"/>
+<text x="470" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="#8a5f14">GitHub Actions — конвейер CI/CD</text>
+<rect x="318" y="126" width="90" height="46" rx="5" fill="#fff" stroke="#b07d2a"/>
+<text x="363" y="146" text-anchor="middle" font-size="12" fill="#5a4a2a">1. lint</text>
+<text x="363" y="163" text-anchor="middle" font-size="10.5" fill="#8a7a5a">ruff</text>
+<rect x="420" y="126" width="100" height="46" rx="5" fill="#fff" stroke="#b07d2a"/>
+<text x="470" y="146" text-anchor="middle" font-size="12" fill="#5a4a2a">2. test</text>
+<text x="470" y="163" text-anchor="middle" font-size="10.5" fill="#8a7a5a">pytest + БД</text>
+<rect x="532" y="126" width="92" height="46" rx="5" fill="#fff" stroke="#b07d2a"/>
+<text x="578" y="146" text-anchor="middle" font-size="12" fill="#5a4a2a">3. build</text>
+<text x="578" y="163" text-anchor="middle" font-size="10.5" fill="#8a7a5a">образ + запуск</text>
+<text x="470" y="197" text-anchor="middle" font-size="11.5" fill="#6b5a35">Этап выполняется, только если предыдущий прошёл (needs)</text>
+<text x="470" y="216" text-anchor="middle" font-size="11.5" fill="#6b5a35">Отчёт о тестах сохраняется как артефакт сборки</text>
+<path d="M408 149 L418 149" stroke="#b07d2a" stroke-width="2" marker-end="url(#ao)"/>
+<path d="M520 149 L530 149" stroke="#b07d2a" stroke-width="2" marker-end="url(#ao)"/>
+<path d="M220 130 L298 130" stroke="#1f3b57" stroke-width="2" marker-end="url(#a)"/>
+
+<rect x="760" y="95" width="180" height="70" rx="8" fill="#eef2f6" stroke="#1f3b57" stroke-width="1.5"/>
+<text x="850" y="124" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f3b57">Пользователь</text>
+<text x="850" y="145" text-anchor="middle" font-size="12" fill="#5a6673">лаборант, браузер</text>
+
+<!-- доставка проверенного образа -->
+<path d="M330 235 L330 346" stroke="#b07d2a" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#ao)"/>
+<text x="346" y="268" font-size="11.5" fill="#8a5f14">проверенный образ разворачивается на хосте</text>
+
+<!-- обращение пользователя -->
+<rect x="430" y="295" width="330" height="34" rx="6" fill="#ffffff" stroke="#1f3b57"/>
+<text x="595" y="317" text-anchor="middle" font-size="12.5" fill="#1f3b57">HTTP, порт 8090 (хост) → 8000 (контейнер)</text>
+
+<rect x="60" y="350" width="860" height="330" rx="10" fill="#f7f9fb" stroke="#9aa7b4" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="78" y="373" font-size="13.5" font-weight="bold" fill="#5a6673">Хост с установленным Docker</text>
+
+<rect x="90" y="390" width="600" height="260" rx="9" fill="#eaf1f8" stroke="#2a6fb0" stroke-width="1.5"/>
+<text x="108" y="412" font-size="13" font-weight="bold" fill="#1d5a96">Внутренняя сеть lab-net (bridge)</text>
+<text x="108" y="430" font-size="11.5" fill="#44688c">контейнеры находят друг друга по имени службы</text>
+
+<path d="M850 165 L850 312 L243 312 L243 444" stroke="#1f3b57" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="118" y="448" width="250" height="176" rx="8" fill="#ffffff" stroke="#1f3b57" stroke-width="2"/>
+<text x="243" y="472" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1f3b57">Контейнер app</text>
+<text x="243" y="491" text-anchor="middle" font-size="11.5" fill="#5a6673">образ собран из Dockerfile</text>
+<line x1="132" y1="501" x2="354" y2="501" stroke="#dde4ea"/>
+<text x="134" y="519" font-size="11.5" fill="#2c3e50">FastAPI + uvicorn, порт 8000</text>
+<text x="134" y="537" font-size="11.5" fill="#2c3e50">main.py — приём запросов</text>
+<text x="134" y="555" font-size="11.5" fill="#2c3e50">service.py — правила учёта</text>
+<text x="134" y="573" font-size="11.5" fill="#2c3e50">db.py — подключение с повторами</text>
+<text x="134" y="594" font-size="11.5" fill="#9b2c22">работает от appuser, не root</text>
+<text x="134" y="612" font-size="11.5" fill="#2e7d32">healthcheck: /api/health</text>
+
+<rect x="412" y="448" width="250" height="176" rx="8" fill="#ffffff" stroke="#1f3b57" stroke-width="2"/>
+<text x="537" y="472" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1f3b57">Контейнер db</text>
+<text x="537" y="491" text-anchor="middle" font-size="11.5" fill="#5a6673">образ postgres:16-alpine</text>
+<line x1="426" y1="501" x2="648" y2="501" stroke="#dde4ea"/>
+<text x="428" y="519" font-size="11.5" fill="#2c3e50">PostgreSQL, порт 5432</text>
+<text x="428" y="537" font-size="11.5" fill="#2c3e50">таблица equipment</text>
+<text x="428" y="555" font-size="11.5" fill="#2c3e50">таблица persons</text>
+<text x="428" y="573" font-size="11.5" fill="#2c3e50">таблица usage_history</text>
+<text x="428" y="594" font-size="11.5" fill="#9b2c22">порт наружу НЕ опубликован</text>
+<text x="428" y="612" font-size="11.5" fill="#2e7d32">healthcheck: pg_isready</text>
+
+<path d="M368 530 L408 530" stroke="#1f3b57" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="388" y="522" text-anchor="middle" font-size="10.5" fill="#1f3b57">SQL</text>
+<path d="M408 565 L372 565" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ag)"/>
+<text x="389" y="583" text-anchor="middle" font-size="10" fill="#2e7d32">готова</text>
+
+<rect x="714" y="448" width="186" height="96" rx="8" fill="#f1e9f7" stroke="#6b3fa0" stroke-width="1.8"/>
+<text x="807" y="472" text-anchor="middle" font-size="13" font-weight="bold" fill="#4d2b77">Том pgdata</text>
+<text x="807" y="493" text-anchor="middle" font-size="11.5" fill="#5b3b85">файлы базы данных</text>
+<text x="807" y="513" text-anchor="middle" font-size="11" fill="#5b3b85">живёт отдельно от</text>
+<text x="807" y="529" text-anchor="middle" font-size="11" fill="#5b3b85">контейнера</text>
+<path d="M662 496 L712 496" stroke="#6b3fa0" stroke-width="2" marker-end="url(#ap)"/>
+
+<rect x="714" y="564" width="186" height="96" rx="8" fill="#fdecec" stroke="#9b2c22" stroke-width="1.8"/>
+<text x="807" y="588" text-anchor="middle" font-size="13" font-weight="bold" fill="#7d231b">Каталог backups/</text>
+<text x="807" y="608" text-anchor="middle" font-size="11.5" fill="#8d3d33">дампы pg_dump</text>
+<text x="807" y="626" text-anchor="middle" font-size="11" fill="#8d3d33">на диске хоста,</text>
+<text x="807" y="642" text-anchor="middle" font-size="11" fill="#8d3d33">вне контейнеров</text>
+<path d="M662 600 L712 600" stroke="#9b2c22" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+<text x="687" y="592" text-anchor="middle" font-size="10" fill="#9b2c22">дамп</text>
+
+<text x="78" y="712" font-size="12.5" font-weight="bold" fill="#1f3b57">Автоматизация:</text>
+<text x="190" y="712" font-size="12" fill="#2c3e50">manage.sh — запуск, остановка, журналы, метрики, моделирование отказа</text>
+<text x="190" y="733" font-size="12" fill="#2c3e50">backup.sh — резервная копия с ротацией 30 дней; restore.sh — восстановление в отдельную базу</text>
+<text x="190" y="754" font-size="12" fill="#2c3e50">verify_restore.sh — сверка рабочей и восстановленной базы по контрольной сумме MD5</text>
+</svg>

@@ -1,0 +1,46 @@
+services:
+  app:
+    build: .
+    container_name: lab-equipment-app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8090}:8000"
+    environment:
+      DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
+      SEED_DATA: "${SEED_DATA:-1}"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/api/health')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - lab-net
+
+  db:
+    image: postgres:16-alpine
+    container_name: lab-equipment-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    # Портов наружу нет: база доступна только приложению внутри сети lab-net
+    networks:
+      - lab-net
+
+volumes:
+  pgdata:
+
+networks:
+  lab-net:
+    driver: bridge

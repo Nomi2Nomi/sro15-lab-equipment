@@ -1,0 +1,19 @@
+# Секреты и локальная конфигурация — в репозиторий не попадают
+.env
+*.env
+!.env.example
+
+# Резервные копии базы
+backups/
+*.sql.gz
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Системное
+.DS_Store
