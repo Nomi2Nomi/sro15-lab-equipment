@@ -13,7 +13,13 @@
   5. Выдача переводит статус в «выдано», возврат — обратно в «доступно».
   6. У каждой единицы оборудования не больше одной открытой записи выдачи.
 """
+import logging
 from datetime import datetime
+
+# Отдельный журнал хозяйственных операций. Нужен для разбора журналов:
+# по строкам вида «УЧЁТ: выдано ...» видно, что происходило с оборудованием,
+# а не только какие HTTP-коды вернул сервер.
+log = logging.getLogger("accounting")
 
 # Допустимые статусы единицы оборудования
 STATUS_AVAILABLE = "available"
@@ -60,6 +66,7 @@ def add_equipment(conn, inventory_number, name, category=None, purchase_date=Non
         )
         row = cur.fetchone()
     conn.commit()
+    log.info("УЧЁТ: поставлено на учёт %s (%s)", inventory_number, name)
     return _equipment_row(row)
 
 
@@ -107,6 +114,7 @@ def set_status(conn, equipment_id, status):
     with conn.cursor() as cur:
         cur.execute("UPDATE equipment SET status = %s WHERE id = %s", (status, equipment_id))
     conn.commit()
+    log.info("УЧЁТ: статус %s изменён на «%s»", item["inventory_number"], STATUS_RU[status])
     return get_equipment(conn, equipment_id)
 
 
@@ -176,6 +184,7 @@ def issue(conn, equipment_id, person_id, note=None):
             "UPDATE equipment SET status = %s WHERE id = %s", (STATUS_IN_USE, equipment_id)
         )
     conn.commit()
+    log.info("УЧЁТ: выдано %s лицу id=%s", item["inventory_number"], person_id)
     return {
         "record_id": rec_id,
         "equipment_id": equipment_id,
@@ -205,6 +214,7 @@ def return_back(conn, equipment_id):
             "UPDATE equipment SET status = %s WHERE id = %s", (STATUS_AVAILABLE, equipment_id)
         )
     conn.commit()
+    log.info("УЧЁТ: возвращено %s", item["inventory_number"])
     return {
         "record_id": rec_id,
         "equipment_id": equipment_id,
