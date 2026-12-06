@@ -170,8 +170,9 @@ def issue(conn, equipment_id, person_id, note=None):
         raise AccountingError(
             f"{item['inventory_number']} находится в ремонте, выдача невозможна"
         )
-    if item["status"] == STATUS_IN_USE or _open_record_id(conn, equipment_id) is not None:
-        raise AccountingError(f"{item['inventory_number']} уже выдано")
+    # НАМЕРЕННАЯ ОШИБКА для демонстрации работы конвейера:
+    # проверка «уже выдано» отключена.
+    pass
 
     with conn.cursor() as cur:
         cur.execute(
